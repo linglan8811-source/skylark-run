@@ -1859,11 +1859,64 @@ function updNet(dt) {
   }
   if ((updNet.listT = (updNet.listT || 0) - dt) <= 0) { updNet.listT = 1; renderOnline() }
 }
+// Outside claude.ai (e.g. GitHub Pages) there is no built-in room, so players meet through a free public
+// MQTT relay instead. Each player keeps their latest presence as a retained message on their own topic;
+// a last-will clears it when they drop. Everything received is untrusted and goes through readPeer as usual.
+const RELAYS = ['wss://broker.hivemq.com:8884/mqtt', 'wss://broker.emqx.io:8084/mqtt'];
+const RELAY_TOPIC = 'skylark-run-x7q/v1/p/';
+function loadScript(src) { return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s) }) }
+async function relayRoom() {
+  if (!window.mqtt) await loadScript('https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js');
+  const id = Array.from(crypto.getRandomValues(new Uint8Array(8)), b => (b % 36).toString(36)).join('');
+  const mine = RELAY_TOPIC + id, others = new Map();
+  let client = null, conCb = () => {}, peerCb = () => {}, mineP = null, lastPub = 0, pubTimer = 0, emitTimer = 0;
+  const emit = () => { if (emitTimer) return; emitTimer = setTimeout(() => { emitTimer = 0;
+    const peers = [{peer:id, kind:'viewer', isMe:true, sameTab:true, presence:mineP}];
+    for (const [pid, o] of others) peers.push({peer:pid, kind:'viewer', isMe:false, sameTab:false, presence:o.p});
+    peerCb({peers}) }, 150) };
+  const publish = () => { pubTimer = 0; lastPub = Date.now();
+    if (client && client.connected && mineP) client.publish(mine, JSON.stringify({t:Date.now(), p:mineP}), {retain:true, qos:0}) };
+  const connect = i => new Promise(ok => {
+    const c = window.mqtt.connect(RELAYS[i], {clientId:'sk_' + id, clean:true, keepalive:20, reconnectPeriod:4000, connectTimeout:8000,
+      will:{topic:mine, payload:'', retain:true, qos:0}});
+    let done = false;
+    const fail = () => { if (!done) { done = true; c.end(true); ok(null) } };
+    const to = setTimeout(fail, 9000);
+    c.on('connect', () => { if (!done) { done = true; clearTimeout(to); ok(c) } });
+    c.on('error', () => { if (!done) { clearTimeout(to); fail() } });
+  });
+  for (let i = 0; i < RELAYS.length && !client; i++) client = await connect(i);
+  if (!client) return null;
+  client.on('message', (topic, buf) => {
+    const pid = topic.slice(RELAY_TOPIC.length);
+    if (pid === id || !/^[a-z0-9]{6,20}$/.test(pid)) return;
+    if (!buf.length || buf.length > 4096) { if (others.delete(pid)) emit(); return }
+    let m; try { m = JSON.parse(new TextDecoder().decode(buf)) } catch (e) { return }
+    if (!m || typeof m !== 'object' || !m.p || typeof m.p !== 'object') return;
+    if (Date.now() - (Number(m.t) || 0) > 60000) return; // a stale leftover from someone long gone
+    if (!others.has(pid) && others.size >= 40) return;
+    others.set(pid, {p:m.p, seen:Date.now()}); emit();
+  });
+  const sub = () => client.subscribe(RELAY_TOPIC + '+', {qos:0});
+  client.on('connect', () => { sub(); publish(); conCb(true) });
+  client.on('close', () => conCb(false));
+  sub();
+  setInterval(() => { // heartbeat, and forget anyone silent for a while
+    if (Date.now() - lastPub > 5000) publish();
+    let gone = false; for (const [pid, o] of others) if (Date.now() - o.seen > 16000) { others.delete(pid); gone = true }
+    if (gone) emit();
+  }, 2000);
+  addEventListener('pagehide', () => { try { client.publish(mine, '', {retain:true}); client.end() } catch (e) {} });
+  return {
+    presence(p) { mineP = p; const wait = 200 - (Date.now() - lastPub); if (wait <= 0) publish(); else if (!pubTimer) pubTimer = setTimeout(publish, wait); return Promise.resolve() },
+    onConnection(cb) { conCb = cb; setTimeout(() => cb(client.connected), 0) },
+    onPeers(cb) { peerCb = cb; emit() },
+  };
+}
 (async () => {
   try {
     const cl = window.claude;
-    if (!cl || typeof cl.use !== 'function') return;
-    const room = await cl.use('room');
+    const room = cl && typeof cl.use === 'function' ? await cl.use('room') : await relayRoom();
     if (!room) return;
     net.room = room;
     room.onConnection(c => { net.on = c; $('chat').classList.toggle('online', c); renderOnline(); if (c) netSend(true) }, () => { net.on = false; renderOnline() });
