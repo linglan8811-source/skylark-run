@@ -77,7 +77,7 @@ h4{margin:14px 2px 8px;font-size:15px;color:var(--gold)}
 .go:active{transform:translateY(3px);box-shadow:0 3px 0 #c8862a}
 .ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none;margin-top:10px;font-size:17px;min-height:46px}
 .hint{font-size:12px;opacity:.7;text-align:center;margin-top:8px}
-.card{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:radial-gradient(ellipse at center,#2a184066,#140a22cc)}
+.card{position:fixed;inset:0;display:flex;overflow-y:auto;z-index:20;padding:16px;background:radial-gradient(ellipse at center,#2a184066,#140a22cc)}
 .box{max-width:400px;width:100%;text-align:center;padding:26px 22px;border-radius:24px;background:#1d1030ee;border:2px solid var(--line)}
 .box h2{margin:0 0 4px;font-size:30px;color:var(--gold)}
 .res{display:grid;grid-template-columns:1fr auto;gap:6px 12px;text-align:left;margin:14px 0;font-size:17px}
@@ -108,7 +108,7 @@ h4{margin:14px 2px 8px;font-size:15px;color:var(--gold)}
 .starkey{font-size:13px;opacity:.85;display:flex;justify-content:center;gap:4px 12px;flex-wrap:wrap}
 .res .tot{font-size:22px}
 .wgrid button{font-size:clamp(9px,1.1vw,13px)}
-#autoBadge{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);padding:8px 18px;border-radius:999px;font-weight:700;letter-spacing:2px;color:#d8fbff;background:linear-gradient(#1a6a8acc,#0d3a5acc);border:2px solid #7fe8ff;box-shadow:0 0 18px #3fd8ffaa;pointer-events:none;animation:autoGlow 1.2s ease-in-out infinite alternate}
+#autoBadge{position:fixed;left:50%;bottom:76px;white-space:nowrap;transform:translateX(-50%);padding:8px 18px;border-radius:999px;font-weight:700;letter-spacing:2px;color:#d8fbff;background:linear-gradient(#1a6a8acc,#0d3a5acc);border:2px solid #7fe8ff;box-shadow:0 0 18px #3fd8ffaa;pointer-events:none;animation:autoGlow 1.2s ease-in-out infinite alternate}
 @keyframes autoGlow{from{box-shadow:0 0 8px #3fd8ff66}to{box-shadow:0 0 24px #3fd8ffcc}}
 #bAuto.on{background:linear-gradient(#3fd8ff,#1a8ab0);color:#06202c;border-color:#d8fbff}
 .toggle{display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -236,6 +236,49 @@ h1{background:linear-gradient(180deg,#fff2c8,#ffc65c 55%,#ff9a3c);-webkit-backgr
 .box{background:linear-gradient(170deg,#2c1848f5,#170c28f8);box-shadow:0 30px 80px #000b,0 0 0 1px #ffc65c33,inset 0 1px 0 #ffffff22}
 .box h2{text-shadow:0 0 24px #ffc65c66}
 .card{backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+/* daily, settings, collection, coach, missions */
+.top{padding-right:118px}.top #setBtn{position:absolute;top:12px;right:64px;min-width:44px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:#0003;font-size:18px;line-height:1}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:14px 0}
+.days div{padding:8px 2px;border-radius:10px;background:#ffffff10;font-size:11px;line-height:1.3}.days div b{display:block;font-size:14px;color:var(--gold)}
+.days div.got{opacity:.45}.days div.now{background:var(--gold);color:var(--deep);transform:scale(1.08)}.days div.now b{color:var(--deep)}
+.setRow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;text-align:left;font-weight:700}
+.seg{display:flex;border-radius:12px;overflow:hidden;border:1px solid var(--line)}.seg button{min-height:40px;padding:0 12px;border:0;background:#ffffff10;font-weight:700}
+.seg button.on{background:var(--gold);color:var(--deep)}
+.tog{min-width:74px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:#ffffff10;font-weight:700}.tog.on{background:#5ad07a;color:#10301a}
+.box .go+.go{margin-top:10px}
+.colList{display:grid;grid-template-columns:1fr auto;gap:6px 12px;text-align:left;margin:12px 0}
+.colList b{color:var(--gold);text-align:right}.colMs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0 14px}
+.colMs span{padding:6px 10px;border-radius:999px;background:#ffffff10;font-size:13px}.colMs span.got{background:#5ad07a;color:#10301a}
+.card>.box{margin:auto}
+#chatToggle{display:none}#chat.mini #chatLog,#chat.mini .crow,#chat.mini #players{display:none}#chatToggle.unread{border-color:var(--gold);color:var(--gold)}
+@media (max-width:760px),(max-height:500px){
+  #chatToggle{display:block}.chead button{min-height:34px;padding:0 10px;font-size:12px}
+  body[data-st=fly] #chat{display:none}
+  .top{padding:8px 12px 4px;padding-right:108px}.top h1{font-size:21px;margin:0}.top .mute,.top #setBtn{top:8px;min-width:40px;min-height:40px}.top #setBtn{right:58px}.top .mute{right:10px}
+  .pilot{margin-top:2px}.pilot button{min-height:32px;padding:0 9px;font-size:12px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;padding:0 8px 6px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:none;min-height:36px;padding:0 12px;font-size:13px;white-space:nowrap}
+  #shop{padding:8px}
+  .foot{display:grid;grid-template-columns:1.5fr 1fr;gap:8px;padding:8px}.foot .go{min-height:46px;font-size:15px;line-height:1.15;padding:0 8px}
+  .foot .hint{display:none}.foot .resetLink{grid-column:1/-1;margin:0 auto;min-height:24px}
+  .box{padding:18px 16px}.box h2{font-size:24px}.box .go{min-height:46px;font-size:17px}.res{font-size:15px;margin:10px 0}
+  #coach{bottom:118px;font-size:14px}
+}
+@media (max-width:760px){#hangar{height:64vh}#autoBadge{bottom:auto;top:170px}}
+@media (max-height:500px){
+  .top h1{display:none}.top{padding-top:6px}.top .coins{margin-top:0}
+  .foot .go{min-height:40px;font-size:14px}.foot .resetLink{min-height:20px;font-size:11px}
+  #coach{top:62px;bottom:auto;max-width:46vw;font-size:13px;padding:8px 14px}
+  #autoBadge{bottom:auto;top:12px}
+}
+@media (max-height:500px) and (min-width:761px){#hangar{top:8px;bottom:8px;width:min(380px,46vw)}#chat{width:min(300px,calc(100vw - 48vw - 40px))}}
+#coach{position:fixed;left:50%;bottom:128px;transform:translateX(-50%);max-width:min(460px,calc(100vw - 24px));padding:10px 18px;border-radius:16px;background:#1d1030dd;border:2px solid var(--gold);font-weight:700;text-align:center;pointer-events:none;z-index:6;font-size:16px}
+.miss{padding:10px 12px;border-radius:12px;background:#ffffff0c;margin-top:8px}.miss.done{background:#5ad07a26}
+.miss div{display:flex;justify-content:space-between;gap:8px;font-size:14px}.miss .bar{margin-top:6px}
+#missDone{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}#missDone:empty{display:none}
+#missDone div{padding:8px 12px;border-radius:12px;background:#5ad07a33;border:1px solid #5ad07a;font-weight:700;font-size:14px}
+.deal{color:#7fffb0;font-weight:700;margin:4px 0}.item.dealCard{border-color:#7fffb0}
+#again{margin-top:10px}
 @media(prefers-reduced-motion:reduce){.pop,#combo.bump b,#coins.bump,.stars i.f,.box,#warn.on{animation:none}#warn.on{opacity:.8}}
 @media(max-width:760px){#hangar{top:auto;height:60vh;left:12px;width:auto}}
 </style>
@@ -254,7 +297,7 @@ h1{background:linear-gradient(180deg,#fff2c8,#ffc65c 55%,#ff9a3c);-webkit-backgr
 <div id="warn"><span>PULL UP!</span></div>
 <div id="autoBadge" hidden>🤖 AUTOPILOT <b id="autoLeft"></b></div>
 <div id="walkHud" hidden><div id="walkPrompt"></div><div class="wbtns"><button id="bHopIn">✈️ Hop in (H)</button><button id="bUse">Use (E)</button><button id="bJump">Jump (Space)</button></div></div>
-<div id="chat"><div class="chead"><button id="chatCount" aria-label="Who is here">👤 Solo</button><button id="nameBtn" aria-label="Change your name">✏️ Pilot</button><button id="voiceBtn" aria-label="Read tower commentary aloud">🗣️ Voice</button></div>
+<div id="chat"><div class="chead"><button id="chatToggle" aria-label="Show or hide chat" aria-expanded="true">💬</button><button id="chatCount" aria-label="Who is here">👤 Solo</button><button id="nameBtn" aria-label="Change your name">✏️ Pilot</button><button id="voiceBtn" aria-label="Read tower commentary aloud">🗣️ Voice</button></div>
   <ul id="players"></ul><div id="chatLog" aria-live="polite"></div>
   <div class="crow"><input id="chatIn" maxlength="120" placeholder="Press Enter to chat…" aria-label="Chat message" autocomplete="off"><button id="chatSend">Send</button></div></div>
 <aside id="towerUI" hidden aria-label="Control tower">
@@ -291,7 +334,8 @@ h1{background:linear-gradient(180deg,#fff2c8,#ffc65c 55%,#ff9a3c);-webkit-backgr
 <aside id="hangar">
   <div class="top"><h1>Skylark Airfield</h1><button class="mute" aria-label="Sound off">🔊</button>
     <div class="coins"><span class="purse"><i class="coin"></i><b id="coins">0</b></span><span id="wlabel"></span></div>
-    <div class="pilot">Pilot <b id="pname"></b><button id="pnameBtn">✏️ Name &amp; look</button></div></div>
+    <div class="pilot">Pilot <b id="pname"></b><button id="pnameBtn">✏️ Name &amp; look</button><button id="colBtn" aria-label="Collection book">📖 0%</button></div>
+    <button id="setBtn" aria-label="Settings">⚙️</button></div>
   <div class="tabs" role="tablist">
     <button role="tab" data-tab="worlds">🌍 Worlds</button>
     <button role="tab" data-tab="build">🛠️ Workshop</button>
@@ -312,7 +356,9 @@ h1{background:linear-gradient(180deg,#fff2c8,#ffc65c 55%,#ff9a3c);-webkit-backgr
   <div class="stars" id="stars" hidden></div>
   <div class="starkey" id="starkey" hidden></div>
   <div class="res" id="res"></div>
+  <div id="missDone"></div>
   <button class="go" id="next" hidden>Next world</button>
+  <button class="go" id="again">🔁 Fly again</button>
   <button class="go ghost" id="back">Back to the shops</button>
 </div></div>
 <div class="card" id="nameCard" hidden><form class="box" id="nameForm">
@@ -334,6 +380,19 @@ h1{background:linear-gradient(180deg,#fff2c8,#ffc65c 55%,#ff9a3c);-webkit-backgr
   <button class="go ghost" type="button" id="nameDice">🎲 Random name</button>
   <button class="go ghost" type="button" id="nameCancel">Cancel</button>
 </form></div>
+<div id="coach" aria-live="polite" hidden></div>
+<div class="card" id="dailyCard" hidden><div class="box"><h2>🎁 Daily reward</h2><p id="dailyTxt"></p><div class="days" id="dailyDays"></div>
+  <button class="go" id="dailyGo">Collect!</button></div></div>
+<div class="card" id="setCard" hidden><div class="box"><h2>⚙️ Settings</h2>
+  <div class="setRow"><span>Graphics</span><div class="seg" id="setGfx"><button data-v="auto">Auto</button><button data-v="fast">Fast</button><button data-v="pretty">Pretty</button></div></div>
+  <div class="setRow"><span>Sound</span><button class="tog" id="setSound"></button></div>
+  <div class="setRow"><span>Tower voice</span><button class="tog" id="setVoice"></button></div>
+  <div class="setRow"><span>Vibration</span><button class="tog" id="setVib"></button></div>
+  <div class="setRow"><span>Flight tips</span><button class="tog" id="setTips"></button></div>
+  <button class="go ghost" id="setFull">⛶ Full screen</button>
+  <button class="go" id="setOk">Done</button></div></div>
+<div class="card" id="colCard" hidden><div class="box"><h2>📖 Collection book</h2><p id="colTxt"></p><div class="colList" id="colList"></div>
+  <div class="colMs" id="colMs"></div><button class="go" id="colOk">Close</button></div></div>
 <div class="card" id="paused" hidden><div class="box"><h2>Paused</h2><button class="go" id="resume">Resume</button><button class="go ghost" id="quit">Give up run</button></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -368,6 +427,12 @@ const PLANES = [
   {id:'rocketeer',name:'Rocketeer',     price:5000, hearts:3, fuel:15, sink:.7,  steer:15, spd:1.4,  body:0xd04040, wing:0xf0f0f0, span:3.4, jet:true, twin:true, desc:'Two rockets and a lot of courage.'},
   {id:'skydragon',name:'Sky Dragon',    price:18000,hearts:5, fuel:24, sink:.45, steer:18, spd:1.5,  body:0x2a8a4a, wing:0xff5a2a, span:5.0, delta:true, jet:true, twin:true, desc:'Green scales, orange wings and a very bad temper.'},
   {id:'cosmo',   name:'Cosmo Cruiser',  price:40000,hearts:6, fuel:32, sink:.3,  steer:22, spd:1.7,  body:0x1a1040, wing:0xff3fd0, span:5.0, delta:true, jet:true, twin:true, magnet:1, desc:'The fastest thing in the sky, with a built-in lantern magnet.'},
+  {id:'ducky',   name:'Rubber Ducky',   price:350,  hearts:2, fuel:4,  sink:1.7, steer:9,  spd:1.0,  body:0xffe04a, wing:0xff9a2a, span:3.0, long:true, desc:'Squeaks on take-off. Floats in the bath AND the sky.'},
+  {id:'duster',  name:'Crop Duster',    price:1000, hearts:2, fuel:7,  sink:1.15,steer:10, spd:1.0,  body:0x5a8a3a, wing:0xf0d070, span:4.4, biplane:true, desc:'A farm biplane with huge wings. Glides over everything.'},
+  {id:'banana',  name:'Banana Bomber',  price:2400, hearts:3, fuel:10, sink:.95, steer:12, spd:1.15, body:0xffe46a, wing:0x6a4a1a, span:4.0, long:true, twin:true, desc:'Long, yellow and surprisingly tough. Do not slip.'},
+  {id:'glacier', name:'Glacier Hawk',   price:7000, hearts:4, fuel:17, sink:.55, steer:17, spd:1.4,  body:0xe8f6ff, wing:0x3a8aff, span:4.4, delta:true, jet:true, desc:'An icy jet that slices through cold air.'},
+  {id:'moth',    name:'Moon Moth',      price:21000,hearts:4, fuel:25, sink:.4,  steer:19, spd:1.5,  body:0xd8d0ff, wing:0xfff0a0, span:5.2, quad:true, ghost:true, desc:'Four soft glowing wings. Floats through rocks like a ghost.'},
+  {id:'meteor',  name:'Meteor King',    price:60000,hearts:7, fuel:36, sink:.28, steer:23, spd:1.75, body:0x1a0a0a, wing:0xff7a1a, span:5.2, delta:true, jet:true, twin:true, magnet:2, desc:'Seven hearts, a huge magnet and the top speed in the game. The king of the sky.'},
 ];
 const SKINS = [
   {id:'stock',   name:'Factory Paint', price:0},
@@ -400,6 +465,14 @@ const SKINS = [
   {id:'ruby',    name:'Ruby',       price:7000, body:0x6a0a1a, wing:0xff3a5a, trim:0xffd36b},
   {id:'sapphire',name:'Sapphire',   price:7500, body:0x0a1a6a, wing:0x3a7aff, trim:0xffffff},
   {id:'aurora',  name:'Aurora',     price:12000,body:0x10102a, wing:0x5affd8, trim:0xff7fff, rainbow:true},
+  {id:'pumpkin', name:'Pumpkin Spice', price:500,  body:0xff8a2a, wing:0x3a6a2a, trim:0xffd36b},
+  {id:'arctic',  name:'Arctic Fox',    price:850,  body:0xffffff, wing:0xd8e8f0, trim:0x6a8aa0},
+  {id:'lemon',   name:'Lemonade',      price:1000, body:0xfff27a, wing:0xff6a8a, trim:0xffffff},
+  {id:'police',  name:'Sky Patrol',    price:1600, body:0x1a2a5a, wing:0xffffff, trim:0xff3a3a},
+  {id:'mermaid', name:'Mermaid',       price:2400, body:0x3ad0c0, wing:0x8a5aff, trim:0xffd0f0},
+  {id:'volcano', name:'Volcano',       price:4000, body:0x2a1010, wing:0xff3a10, trim:0xffb03a},
+  {id:'chrome',  name:'Chrome',        price:9000, body:0xe0e4ec, wing:0xa8b0c0, trim:0xffffff},
+  {id:'unicorn', name:'Unicorn Dream', price:15000,body:0xfff0fa, wing:0xff9ad8, trim:0x9ae8ff, rainbow:true},
 ];
 const PROPS = [
   {id:'bamboo', name:'Bamboo Prop', price:60,   min:.9, max:1.1,  cd:4,   blades:2, color:0xa0c060, desc:'The cheapest prop. Tiny speed control, slow rolls.'},
@@ -413,6 +486,9 @@ const PROPS = [
   {id:'paddle', name:'Ping-Pong Paddle', price:30, min:.95, max:1.05, cd:5, blades:2, color:0xc0a080, desc:'Barely a propeller. Barely.'},
   {id:'hover',  name:'Hover Fan',   price:4500, min:.35, max:2,   cd:.7,  blades:4, color:0x5affd8, desc:'Glowing fan blades. Crawl or race, your choice.'},
   {id:'singularity', name:'Singularity', price:14000, min:.25, max:2.3, cd:.35, blades:8, color:0x222233, desc:'Eight black blades. Roll three times a second.'},
+  {id:'fanblade', name:'Desk Fan',    price:250,  min:.75, max:1.3,  cd:2.6, blades:3, color:0xe0e0e8, desc:'Borrowed from the office. Still has the dust on it.'},
+  {id:'candyp',  name:'Candy Swirl',   price:1600, min:.55, max:1.6,  cd:1.2, blades:4, color:0xff7fae, desc:'Four sugary blades. Sticky, but fast.'},
+  {id:'cosmicp', name:'Cosmic Spinner',price:24000,min:.2,  max:2.5,  cd:.25, blades:10,color:0x3fe0ff, desc:'Ten star blades. The fastest rolls and widest speed range of all.'},
 ];
 const BOOSTERS = [
   {id:'popper', name:'Pop Rocket',     price:40,   charges:1, power:1.25, desc:'A tiny firework strapped to your tail.'},
@@ -426,6 +502,9 @@ const BOOSTERS = [
   {id:'confetti', name:'Confetti Cannon', price:220,  charges:2, power:1.3, desc:'Two party bursts. Pop! Pop!'},
   {id:'dragonb',  name:'Dragon Breath',   price:4500, charges:6, power:2.0, desc:'Six blasts of dragon fire.'},
   {id:'bigbang',  name:'Big Bang',        price:18000,charges:10,power:2.4, desc:'Ten enormous bursts. Basically a tiny universe.'},
+  {id:'soda',     name:'Soda Shaker',     price:70,   charges:2, power:1.2,  desc:'Shake it, pop it, fizz forward. Twice.'},
+  {id:'jetpack',  name:'Jet Pack',        price:1300, charges:4, power:1.7,  desc:'Four strong bursts from a strapped-on jet pack.'},
+  {id:'supernova',name:'Supernova',       price:30000,charges:12,power:2.6,  desc:'Twelve star-sized bursts. The strongest booster there is.'},
 ];
 const PILOTS = [
   {id:'windup', name:'Wind-up Pilot', price:80,    secs:5,   look:14, desc:'A clockwork helper. Flies for 5 seconds and dodges what it can see close up.'},
@@ -437,6 +516,9 @@ const PILOTS = [
   {id:'parrot', name:'Polly the Parrot', price:150, secs:8, look:15, desc:'Flies for 8 seconds and never stops talking about crackers.'},
   {id:'owlbot', name:'Owl Bot',  price:2000, secs:35, look:24, roll:true, desc:'35 seconds per run. Sees in the dark and barrel rolls through danger.'},
   {id:'galaxy', name:'Galaxy Brain', price:15000, secs:150, look:33, roll:true, greedy:true, saves:5, desc:'150 seconds per run, 5 emergency dodges, and grabs every lantern and ring.'},
+  {id:'goldfish', name:'Goldfish Pilot', price:40, secs:3, look:12, desc:'Flies for 3 seconds, then forgets what a plane is.'},
+  {id:'copilot',  name:'Co-Pilot Carl',  price:600, secs:18, look:20, roll:true, desc:'18 seconds per run, and he barrel rolls through danger (needs a propeller).'},
+  {id:'mega',     name:'Mega Mind',      price:6000, secs:70, look:30, roll:true, greedy:true, saves:2, desc:'70 seconds per run, 2 emergency dodges, and grabs lanterns and rings.'},
 ];
 const UPG = [
   {id:'tank',   name:'Bigger Fuel Tank', max:5, desc:'+1.5 seconds of climbing fuel per level.', cost:l => Math.round(50*Math.pow(1.9,l))},
@@ -454,6 +536,11 @@ const DIFFS = {
 const PRICE_X = 1.5, nicePrice = v => v < 100 ? Math.round(v/5)*5 : Math.round(v/10)*10;
 for (const L of [PLANES, SKINS, PROPS, BOOSTERS, PILOTS]) { for (const it of L) if (it.price) it.price = nicePrice(it.price*PRICE_X); L.sort((a, b) => a.price - b.price) }
 for (const u of UPG) { const c = u.cost; u.cost = l => nicePrice(c(l)*PRICE_X) }
+// Deal of the day: one shop item is 40% off, a different one every day
+const dayNum = () => Math.floor((Date.now() - new Date().getTimezoneOffset()*60000)/864e5);
+const DEAL = (() => { const all = [PLANES, SKINS, PROPS, BOOSTERS, PILOTS].flat().filter(it => it.price >= 100);
+  const r = rngFor(dayNum(), 31), it = all[Math.floor(r()*all.length)]; it.full = it.price; it.price = nicePrice(it.price*.6); it.deal = true; return it })();
+const dealTag = (p, own) => p.deal && !own ? `<p class="deal">🏷️ Deal of the day: 40% off! (was ${p.full})</p>` : '';
 const NT = 12, TL = 3, BH = 1.5, STACK = 8, WALL = 3.1, MAXBLOCKS = 60;
 const PIECES = {
   block:  {name:'Ramp block', key:'blocks',  max:MAXBLOCKS, cost:n => Math.round(10*Math.pow(1.09,n)), desc:'Stack blocks on any tile. Each is 1.5 m tall.'},
@@ -466,6 +553,9 @@ const PIECES = {
   magnet: {name:'Magnet pad', short:'Magnet', color:'#ff5ad0', key:'magpads', max:2, cost:n => Math.round(350*Math.pow(2,n)), desc:'A super strong lantern magnet for the whole flight.'},
   rocket: {name:'Rocket pad', short:'Rocket', color:'#ff6a3a', key:'rocketpads', max:2, cost:n => Math.round(700*Math.pow(2.3,n)), desc:'Speed AND lift in one big blast.'},
   shield: {name:'Shield bubble', short:'Shield', color:'#7fd8ff', key:'shields', max:3, cost:n => Math.round(250*Math.pow(2,n)), desc:'Gives you a bubble that blocks one hit. Works even in Insane mode.'},
+  heart:  {name:'Heart pad', short:'Heart', color:'#ff5a7a', key:'heartpads', max:2, cost:n => Math.round(600*Math.pow(2.3,n)), desc:'+1 extra heart for the whole flight. Works even in Insane mode.'},
+  coin:   {name:'Coin pad', short:'Coin', color:'#ffc040', key:'coinpads', max:2, cost:n => Math.round(800*Math.pow(2.4,n)), desc:'Every coin you earn this flight is worth 25% more.'},
+  tramp:  {name:'Trampoline', short:'Tramp', color:'#3fe0c0', key:'tramps', max:2, cost:n => Math.round(450*Math.pow(2.1,n)), desc:'BOING! Throws you way up high, even higher than a cannon.'},
 };
 for (const [k, pc] of Object.entries(PIECES)) { const c = pc.cost, x = k === 'block' ? 1.3 : PRICE_X; pc.cost = n => k === 'block' ? Math.round(c(n)*x) : nicePrice(c(n)*x) }
 const BIOMES = [
@@ -528,7 +618,7 @@ const coinScale = () => 1 + Math.min(save.world, 200)*.02;
 
 // ================= SAVE =================
 let save = {coins:20, best:0, owned:['paper'], plane:'paper', skins:['stock'], skin:'stock', props:[], prop:'', boosters:[], booster:'', pilots:[], pilot:'', autoStart:true,
-  tank:0, magnet:0, glide:0, quickroll:0, luck:0, blocks:0, pads:0, springs:0, turbos:0, cannons:0, barrels:0, shields:0, starpads:0, magpads:0, rocketpads:0, friends:[], friendsOn:[], eggs:[], layout:Array.from({length:NT}, () => ({b:0, p:''})), world:0, unlocked:0, diff:'hard', stars:{}, mute:false};
+  tank:0, magnet:0, glide:0, quickroll:0, luck:0, blocks:0, pads:0, springs:0, turbos:0, cannons:0, barrels:0, shields:0, starpads:0, magpads:0, rocketpads:0, heartpads:0, coinpads:0, tramps:0, friends:[], friendsOn:[], eggs:[], layout:Array.from({length:NT}, () => ({b:0, p:''})), world:0, unlocked:0, diff:'hard', stars:{}, mute:false};
 try {
   const v3 = JSON.parse(localStorage.getItem('skylark-save-v3'));
   if (v3) Object.assign(save, v3);
@@ -947,6 +1037,11 @@ function buildRunway() {
       if (p === 'star') add(new THREE.Mesh(new THREE.OctahedronGeometry(.55), flat(0xffe94a)), 0, .8, 0);
       if (p === 'magnet') add(new THREE.Mesh(new THREE.TorusGeometry(.5, .16, 6, 12, Math.PI), flat(0xff5ad0)), 0, .35, 0);
       if (p === 'rocket') add(new THREE.Mesh(new THREE.ConeGeometry(.4, 1.3, 8), flat(0xff6a3a)), 0, .8, 0);
+      if (p === 'heart') for (const s of [-1, 1]) add(new THREE.Mesh(new THREE.SphereGeometry(.32, 10, 8), flat(0xff5a7a)), s*.22, .6, 0);
+      if (p === 'heart') add(new THREE.Mesh(new THREE.ConeGeometry(.5, .6, 4), flat(0xff5a7a)), 0, .3, 0).rotation.x = Math.PI;
+      if (p === 'coin') add(new THREE.Mesh(new THREE.CylinderGeometry(.55, .55, .14, 16), flat(0xffc040)), 0, .75, 0).rotation.x = Math.PI/2;
+      if (p === 'tramp') { add(new THREE.Mesh(new THREE.TorusGeometry(.95, .1, 6, 18), flat(0x2a2a3a)), 0, .45, 0).rotation.x = Math.PI/2;
+        add(new THREE.Mesh(new THREE.CircleGeometry(.9, 18), flat(0x3fe0c0)), 0, .44, 0).rotation.x = -Math.PI/2 }
       if (p === 'shield') add(new THREE.Mesh(new THREE.SphereGeometry(.7, 14, 10), new THREE.MeshBasicMaterial({color:0x7fd8ff, transparent:true, opacity:.5})), 0, .7, 0);
     }
   }
@@ -1136,7 +1231,9 @@ save.mute = !save.mute; toggleMute();
 // ---------- obstacles ----------
 const lanternMat = new THREE.MeshBasicMaterial({color:0xffd36b});
 const glowMat = new THREE.SpriteMaterial({map:dotTex, color:0xffb347, transparent:true, opacity:.85, blending:THREE.AdditiveBlending, depthWrite:false});
+const goldGlowMat = new THREE.SpriteMaterial({map:dotTex, color:0xfff27a, transparent:true, opacity:1, blending:THREE.AdditiveBlending, depthWrite:false});
 const gemMat = new THREE.MeshBasicMaterial({color:0xffc040, transparent:true, opacity:.72});
+const goldGemMat = new THREE.MeshBasicMaterial({color:0xfff6a0, transparent:true, opacity:.9});
 const gemGeo = new THREE.OctahedronGeometry(.42, 0), gemCoreGeo = new THREE.OctahedronGeometry(.22, 0), gemCoreMat = new THREE.MeshBasicMaterial({color:0xffffff});
 const rockMat2 = flat(0), dripGeo = new THREE.ConeGeometry(.16, .6, 4).rotateX(Math.PI), shardGeo = new THREE.OctahedronGeometry(.6, 0).scale(.6, 1.4, .6);
 const rockGeos = Array.from({length:8}, () => {
@@ -1189,7 +1286,9 @@ function spawnRow(z, W) {
     const g = new THREE.Group();
     const glow = new THREE.Sprite(glowMat); glow.scale.setScalar(2.4);
     g.add(new THREE.Mesh(gemGeo, gemMat), glow, new THREE.Mesh(gemCoreGeo, gemCoreMat));
-    g.position.set((R()-.5)*12, 1 + R()*top*.8, z - 5); scene.add(g); things.push({kind:'lantern', obj:g, r:.8, ph:R()*6});
+    const gold = Math.random() < .05;
+    if (gold) { g.scale.setScalar(1.6); g.children[0].material = goldGemMat; g.children[1].material = goldGlowMat }
+    g.position.set((R()-.5)*12, 1 + R()*top*.8, z - 5); scene.add(g); things.push({kind:'lantern', obj:g, r:gold ? 1.2 : .8, ph:R()*6, gold});
     lanternsSpawned++;
   }
   if (R() < (st === 'rings' ? .45 : .17)) {
@@ -1220,7 +1319,7 @@ const hex = c => '#' + c.toString(16).padStart(6, '0');
 const btn = (act, id, label, dis, on) => `<button class="buy ${on ? 'on' : ''}" data-act="${act}" data-id="${id}" ${dis ? 'disabled' : ''}>${label}</button>`;
 function gearCard(list, kind, cur, ownedList, extra) {
   return list.map(p => { const own = ownedList.includes(p.id), sel = cur === p.id;
-    return `<div class="item ${sel ? 'sel' : ''}"><h3><span>${p.name}</span><span>${own ? (sel ? 'Equipped' : 'Owned') : p.price + ' c'}</span></h3><p>${p.desc}</p>${extra(p)}
+    return `<div class="item ${sel ? 'sel' : ''} ${p.deal && !own ? 'dealCard' : ''}"><h3><span>${p.name}</span><span>${own ? (sel ? 'Equipped' : 'Owned') : p.price + ' c'}</span></h3>${dealTag(p, own)}<p>${p.desc}</p>${extra(p)}
     ${btn(kind, p.id, sel ? 'Unequip' : own ? 'Equip' : `Buy · ${p.price} coins`, !own && save.coins < p.price, sel)}</div>` }).join('');
 }
 function renderShop() {
@@ -1231,6 +1330,7 @@ function renderShop() {
   document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab));
   let h = '';
   if (tab === 'worlds') {
+    h += missionsHtml();
     h += `<div class="item"><h3><span>Difficulty</span><span>${diff().name}</span></h3><p>${diff().desc}</p>
       <div class="diffs">${Object.entries(DIFFS).map(([k, v]) => `<button data-act="diff" data-id="${k}" class="${k} ${save.diff === k ? 'on' : ''}">${v.name}<small>coins ×${v.coins}</small></button>`).join('')}</div></div>`;
     h += `<div class="item"><h3><span>World ${W.n.toLocaleString()}</span><span>${W.biome.name}</span></h3>
@@ -1260,14 +1360,14 @@ function renderShop() {
   } else if (tab === 'planes') {
     h += PLANES.map(p => { const own = save.owned.includes(p.id), sel = save.plane === p.id;
       const img = thumb(p, skin());
-      return `<div class="item ${sel ? 'sel' : ''}">${img ? `<img class="thumb" src="${img}" alt="">` : ''}<h3><span>${p.name}</span><span>${own ? (sel ? 'Flying' : 'Owned') : p.price + ' c'}</span></h3><p>${p.desc}</p>
+      return `<div class="item ${sel ? 'sel' : ''} ${p.deal && !own ? 'dealCard' : ''}">${img ? `<img class="thumb" src="${img}" alt="">` : ''}<h3><span>${p.name}</span><span>${own ? (sel ? 'Flying' : 'Owned') : p.price + ' c'}</span></h3>${dealTag(p, own)}<p>${p.desc}</p>
       ${bar('Hearts', p.hearts, 6)}${bar('Fuel', p.fuel, 26)}${bar('Glide', 3 - p.sink, 2.65)}${bar('Handling', p.steer, 20)}${bar('Speed', p.spd, 1.6)}${p.ghost ? '<p>Special: ignores floating rocks</p>' : ''}${p.magnet ? '<p>Special: built-in lantern magnet</p>' : ''}
       ${btn('plane', p.id, sel ? 'Selected' : own ? 'Fly this plane' : `Buy · ${p.price} coins`, sel || (!own && save.coins < p.price), sel)}</div>` }).join('');
   } else if (tab === 'skins') {
     h += SKINS.map(s => { const own = save.skins.includes(s.id), sel = save.skin === s.id, d = plane();
       const cols = s.rainbow ? [0xff5a5a, 0xffe05a, 0x5ad07a, 0x5aa0ff] : [s.body ?? d.body, s.wing ?? d.wing, s.trim ?? 0xffc65c];
       const img = thumb(d, s);
-      return `<div class="item ${sel ? 'sel' : ''}">${img ? `<img class="thumb" src="${img}" alt="">` : ''}<h3><span>${s.name}</span><span>${own ? (sel ? 'Wearing' : 'Owned') : s.price + ' c'}</span></h3>
+      return `<div class="item ${sel ? 'sel' : ''} ${s.deal && !own ? 'dealCard' : ''}">${img ? `<img class="thumb" src="${img}" alt="">` : ''}<h3><span>${s.name}</span><span>${own ? (sel ? 'Wearing' : 'Owned') : s.price + ' c'}</span></h3>${dealTag(s, own)}
       <div class="sw">${cols.map(c => `<i style="background:${hex(c)}"></i>`).join('')}</div>
       ${btn('skin', s.id, sel ? 'Wearing' : own ? 'Wear this skin' : `Buy · ${s.price} coins`, sel || (!own && save.coins < s.price), sel)}</div>` }).join('');
   } else if (tab === 'gear') {
@@ -1333,6 +1433,7 @@ $('shop').onclick = e => {
     if (n > MAXW) return toast(`There are ${MAXW.toLocaleString()} worlds`);
     if (n - 1 > save.unlocked) { page = Math.floor((n - 1)/100); toast(`World ${n.toLocaleString()} is locked. Clear world ${(save.unlocked + 1).toLocaleString()} first`); store(); renderShop(); return }
     save.world = Math.min(n - 1, MAXW - 1); page = Math.floor(save.world/100); applyTheme(world(save.world).biome) }
+  if (a === 'gotab') return setTab(id);
   if (a === 'tool') tool = id;
   if (a === 'diff') { save.diff = id; toast(id === 'insane' ? 'Insane mode. Good luck!' : `${DIFFS[id].name} mode`) }
   if (a === 'tile') return useTile(+id);
@@ -1351,7 +1452,7 @@ $('shop').onclick = e => {
     else { if (!owned.includes(id)) buy(p.price, owned, 'the ' + p.name); save[a] = id }
     buildPlane();
   }
-  store(); renderShop();
+  checkCollection(); store(); renderShop();
   if (save.coins < before) { sfx.buy(); bumpCoins() } else sfx.click();
 };
 function bumpCoins() { const c = $('coins'); c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump') }
@@ -1404,13 +1505,13 @@ cv.addEventListener('pointerup', () => pointer = null);
 cv.addEventListener('pointercancel', () => pointer = null);
 
 // ================= GAME =================
-let runMag = 0, rowI = 0, R = Math.random;
+let runRolls = 0, runBoosts = 0, bestFlag = null, coachT = 0, coachI = -1, runMag = 0, runCoinX = 1, rowI = 0, R = Math.random;
 let state = 'hangar', pausedFrom = 'play', dist = 0, speed = 0, hearts = 1, fuel = 0, maxFuel = 1, lanterns = 0, invuln = 0;
 let shieldN = 0, maxHearts = 1, wind = 0, windT = 0, nextSpawn = 0, ru = 0, springVy = 0, finishZ = 0, archDone = false, thr = 1, rollT = 0, rollCd = 0, rollDir = 1, charges = 0, boostT = 0;
 let pts = 0, combo = 0, comboT = 0, bestCombo = 0, lastMult = 1, rings = 0, closeCalls = 0, hitsTaken = 0, ringT = 0, shake = 0, endT = 0, pending = null, tumble = 0, fwT = 0, baseFov = 65;
 const pos = {x:0, y:.4}, vel = {x:0, y:0}, LIMX = 7, RUNEND = TL*NT, ROLL = .55;
 const mult = () => Math.min(5, 1 + Math.floor(combo/4));
-const coinsNow = () => Math.round((Math.floor(dist/12) + pts)*coinScale()*diff().coins);
+const coinsNow = () => Math.round((Math.floor(dist/12) + pts)*coinScale()*diff().coins*runCoinX);
 
 function pop(text, col = '#ffd36b', big = false) {
   tmpV.copy(player.position).project(camera);
@@ -1437,7 +1538,7 @@ function launch() {
   clearThings();
   const d = plane(), W = world(save.world);
   const D = diff(); maxHearts = hearts = D.oneHeart ? 1 : d.hearts; maxFuel = fuel = (d.fuel*.75 + save.tank*1.2)*D.fuel;
-  shieldN = 0; runMag = 0; rowI = 0; R = rngFor(save.world, 7); dist = 0; speed = 4; lanterns = 0; invuln = 0; ru = 0; springVy = 0; thr = 1; rollT = rollCd = 0; boostT = 0;
+  shieldN = 0; runMag = 0; runCoinX = 1; runRolls = runBoosts = 0; coachT = 0; coachI = -1; rowI = 0; R = rngFor(save.world, 7); dist = 0; speed = 4; lanterns = 0; invuln = 0; ru = 0; springVy = 0; thr = 1; rollT = rollCd = 0; boostT = 0;
   pts = combo = comboT = bestCombo = rings = closeCalls = hitsTaken = lanternsSpawned = 0; lastMult = 1; ringT = shake = tumble = 0; pending = null;
   charges = boostDef()?.charges || 0; wind = 0; windT = 1.5;
   autoOn = false; autoLeft = pilotDef()?.secs || 0; autoScanT = 0; autoSaves = pilotDef()?.saves || 0; autoSaveT = 0;
@@ -1448,10 +1549,11 @@ function launch() {
   $('hangar').hidden = true; $('over').hidden = true; $('hud').hidden = $('ctrl').hidden = false;
   $('wname').textContent = `World ${W.n.toLocaleString()} · ${D.name}`; $('goal').textContent = W.goal;
   state = 'launch'; updHud(); updCombo(); sfx.pad();
+  save.runs = (save.runs || 0) + 1; placeBestFlag(W);
   towerSay(['Maya', 'Pip', 'Captain Ozzie'][Math.floor(Math.random()*3)], ['Skylark, you are cleared for take-off!', 'Runway is clear. Go go go!', 'Good luck up there, pilot!'][Math.floor(Math.random()*3)], 2.6);
   setTimeout(() => pop('GO!', '#fff', true), 60);
 }
-function clearThings() { things.forEach(t => scene.remove(t.obj)); things = [] }
+function clearThings() { things.forEach(t => scene.remove(t.obj)); things = []; if (bestFlag) { scene.remove(bestFlag); bestFlag = null } $('coach').hidden = true }
 function togglePause() {
   if (state === 'play' || state === 'launch') { pausedFrom = state; state = 'paused'; $('paused').hidden = false; $('resume').focus(); sfx.wind(0) }
   else if (state === 'paused') { state = pausedFrom; $('paused').hidden = true }
@@ -1462,13 +1564,13 @@ function roll(dir) {
   if (rollCd > 0 || rollT > 0) return;
   rollT = ROLL; rollCd = pr.cd*(1 - save.quickroll*.15);
   rollDir = dir || (vel.x < -1 ? -1 : vel.x > 1 ? 1 : (keys.ArrowLeft || keys.KeyA ? -1 : 1));
-  if (dir !== 0) vel.x += rollDir*12; sfx.roll(); // autopilot rolls in place (dir 0): it only wants the spin's protection
+  runRolls++; if (dir !== 0) vel.x += rollDir*12; sfx.roll(); // autopilot rolls in place (dir 0): it only wants the spin's protection
 }
 function boost() {
   if (state !== 'play') return;
   if (!boostDef()) return toast('Buy a booster in the Boosts & Props shop');
   if (charges <= 0 || boostT > 0) return;
-  charges--; boostT = 1.5; sfx.boost(); shake = Math.max(shake, .25);
+  charges--; boostT = 1.5; runBoosts++; sfx.boost(); buzz(30); shake = Math.max(shake, .25);
   burst(player.position, [0xff8a2a, 0xffd36b, 0xffffff], 30, 7, {vz:6});
 }
 function changeThr(dv) { const pr = propDef(); if (!pr) return toast('Buy a propeller to control speed'); thr = clamp(thr + dv, pr.min, pr.max) }
@@ -1535,7 +1637,7 @@ function hit() {
   emit(puffs, {...p, n:18, spread:7, c:[rockMat.color.getHex(), capMat.color.getHex()], size:.5, life:.9, g:9});
   burst(p, [0xff5a3a, 0xffd36b], 20, 8);
   if (shieldN > 0) { shieldN--; invuln = .9; toast('Your shield popped!'); pop('Shield!', '#7fd8ff'); sfx.whoosh(); updHud(); return }
-  hearts--; hitsTaken++; invuln = .9*diff().invuln; fuel = Math.max(0, fuel - 1); updHud(); sfx.hit();
+  hearts--; hitsTaken++; invuln = .9*diff().invuln; fuel = Math.max(0, fuel - 1); updHud(); sfx.hit(); buzz(90);
   if (hearts > 0) pop('Ouch!', '#ff7a8a');
   $('flash').style.opacity = .45; setTimeout(() => $('flash').style.opacity = 0, 120);
   if (hearts <= 0) finish('Smashed to pieces!');
@@ -1553,14 +1655,14 @@ function firework() {
 }
 function finish(why, won) {
   if (state === 'ending' || state === 'over') return;
-  state = 'ending'; pending = [why, won]; invuln = 0; rollT = 0; fwT = 0;
+  state = 'ending'; pending = [why, won]; invuln = 0; rollT = 0; fwT = 0; $('coach').hidden = true;
   $('ctrl').hidden = true; $('warn').classList.remove('on'); $('combo').classList.remove('on'); sfx.wind(0); autoOn = false; $('autoBadge').hidden = true;
   if (won) {
-    endT = 1.8; sfx.win(); pop('FINISH!', '#ffd36b', true);
+    endT = 1.8; sfx.win(); buzz([40, 40, 40, 40, 140]); pop('FINISH!', '#ffd36b', true);
     towerSay(['Maya', 'Pip', 'Captain Ozzie'][Math.floor(Math.random()*3)], ['Beautiful flying! The whole tower is cheering!', 'WOOHOO! You made it!', 'Textbook finish, pilot. Well done.'][Math.floor(Math.random()*3)], 3);
     emit(puffs, {x:pos.x, y:pos.y + 3, z:-3, n:160, spread:10, c:[0xff5a5a, 0xffd36b, 0x5ad07a, 0x5aa0ff, 0xff7fae, 0xffffff], size:.32, life:2.2, g:4, drag:1, vy:4});
     firework(); firework();
-  } else { endT = 1.3; sfx.crash(); shake = 1.2; explode(); vel.y = Math.min(vel.y, 2) }
+  } else { endT = 1.3; sfx.crash(); buzz([120, 50, 200]); shake = 1.2; explode(); vel.y = Math.min(vel.y, 2) }
 }
 function end(why, won) {
   state = 'over'; $('warn').classList.remove('on'); autoOn = false; $('autoBadge').hidden = true;
@@ -1577,6 +1679,8 @@ function end(why, won) {
   const total = earned + bonus + starBonus;
   save.coins += total;
   const nb = m > save.best; if (nb) save.best = m;
+  save.wbest = save.wbest || {}; if (m > (save.wbest[save.world] || 0)) save.wbest[save.world] = m;
+  const missDone = missionsAfterRun({dist:m, lanterns, rings, close:closeCalls, clears:won ? 1 : 0, combo:bestCombo, rolls:runRolls, boosts:runBoosts});
   store();
   $('why').textContent = won ? `World ${W.n.toLocaleString()} cleared!` : why;
   $('stars').hidden = $('starkey').hidden = !won;
@@ -1592,7 +1696,10 @@ function end(why, won) {
   const s0 = performance.now(), tick = now => { const k = Math.min(1, (now - s0)/1000); $('total').textContent = '+' + Math.round(total*k*(2 - k)); if (k < 1) requestAnimationFrame(tick) };
   requestAnimationFrame(tick);
   $('next').hidden = !(won && save.world < MAXW - 1);
-  $('hud').hidden = $('ctrl').hidden = true; $('over').hidden = false; (won ? $('next') : $('back')).focus();
+  $('missDone').textContent = ''; for (const ms of missDone) { const dv = document.createElement('div'); dv.textContent = `🎯 Mission done: ${ms.text} · +${ms.reward} coins`; $('missDone').append(dv) }
+  if (missDone.length) { setTimeout(() => { sfx.buy(); bumpCoins() }, 900) }
+  $('again').textContent = won ? '🔁 Fly this world again' : '🔁 Try again'; $('again').className = won ? 'go ghost' : 'go';
+  $('hud').hidden = $('ctrl').hidden = true; $('over').hidden = false; (won && save.world < MAXW - 1 ? $('next') : $('again')).focus();
 }
 function toHangar() {
   clearThings(); field.position.z = 0; pos.x = 0; pos.y = .4; vel.x = vel.y = 0; tumble = 0; shake = 0;
@@ -1757,7 +1864,7 @@ function updWalk(dt) {
   animAvatar(me, walk.moving && walk.y === 0, dt);
   if (walk.moving && walk.y === 0 && Math.random() < .25) emit(puffs, {x:walk.x, y:.1, z:walk.z, c:0xd8c8b8, size:.25, end:1.6, life:.4, spread:.6, a:.5});
   const s = nearSpot(), pr = $('walkPrompt');
-  const txt = s ? `E · ${s.verb || 'Visit'} ${s.name}` : 'WASD to walk · drag to look · scroll to zoom · V first person';
+  const txt = isTouch ? (s ? `Tap Use · ${s.verb || 'Visit'} ${s.name}` : 'Tap the ground to walk · drag to look · pinch to zoom') : s ? `E · ${s.verb || 'Visit'} ${s.name}` : 'WASD to walk · drag to look · scroll to zoom · V first person';
   if (pr.textContent !== txt) pr.textContent = txt;
   $('bUse').disabled = !s;
 }
@@ -1774,6 +1881,7 @@ function addChat(name, text, color, mine) {
   const b = document.createElement('b'); b.textContent = name + ': '; b.style.color = color;
   const s = document.createElement('span'); s.textContent = text; row.append(b, s);
   const box = $('chatLog'); box.append(row); while (box.children.length > 60) box.firstChild.remove(); box.scrollTop = box.scrollHeight;
+  const tg = $('chatToggle'); if (!mine && tg && $('chat').classList.contains('mini')) { tg.dataset.n = (+tg.dataset.n || 0) + 1; tg.textContent = '💬 ' + tg.dataset.n; tg.classList.add('unread') }
   $('chat').classList.add('fresh'); clearTimeout(addChat.h); addChat.h = setTimeout(() => $('chat').classList.remove('fresh'), 9000);
 }
 function sendChat() {
@@ -2329,6 +2437,11 @@ const FRIENDS = [
   {id:'alien', icon:'👽', name:'Zib the Alien', price:5000, kind:'alien', col:0x7aff8a, desc:'Fell out of a UFO. Never went home.', lines:['Take me to your hangar.', 'On my planet, planes fly sideways.', 'Zib likes Earth snacks.', 'I can see my spaceship from here!']},
   {id:'dragon', icon:'🐲', name:'Sparky the Baby Dragon', price:9000, kind:'dragon', col:0x4ad07a, ear:0xffd36b, desc:'Tiny wings, big attitude. Sneezes sparks.', lines:['Rawr!', '*sneezes sparks*', 'When I grow up, I will be a plane.']},
   {id:'unicorn', icon:'🦄', name:'Sprinkles the Unicorn', price:15000, kind:'unicorn', col:0xffffff, ear:0xff7fd0, desc:'Sparkly, magical and slightly dramatic.', lines:['Everything is better with glitter!', 'I am VERY magical.', 'Rainbows are my favourite runway.']},
+  {id:'parrot', icon:'🦜', name:'Captain Squawk', price:600, kind:'bird', col:0x3ac05a, beak:0xffd02a, belly:0xff5a3a, desc:'A pirate parrot who repeats everything you say. Everything.', lines:['Squawk! Pieces of eight!', 'Polly wants a cracker!', 'Arr, nice plane!', 'Squawk! Land ho!']},
+  {id:'panda', icon:'🐼', name:'Bamboo the Panda', price:1200, kind:'bunny', col:0xffffff, ear:0x1a1a1a, desc:'Hops around eating bamboo. Very round. Very soft.', lines:['*munch munch*', 'Is that bamboo? No? Okay.', 'Nap time soon.']},
+  {id:'wizard', icon:'🧙', name:'Wizard Wally', price:3000, kind:'human', shirt:0x5a3aa0, skin:0xf0c8a0, hair:0xf2eee6, cap:0x3a2a8a, desc:'Says his spells make planes fly. They do not. He tries anyway.', lines:['Abracadabra... fly!', 'I sense a lantern nearby.', 'My beard is mostly magic.', 'Wingardium Leviplane!']},
+  {id:'robodog', icon:'🦾', name:'Byte the Robo-Dog', price:4200, kind:'bot', col:0x8ad0ff, desc:'Half robot, half good boy. All loyalty.', lines:['WOOF.EXE', 'Fetching... 99%...', 'Good boy mode: ON.']},
+  {id:'phoenixf', icon:'🔥', name:'Blaze the Phoenix Chick', price:12000, kind:'dragon', col:0xff6a2a, ear:0xffd36b, desc:'A baby fire bird. Warm hugs, slightly toasty.', lines:['Cheep! *sparks*', 'I am on fire. In a good way.', 'One day I will be a real phoenix!']},
 ];
 const friendDef = id => FRIENDS.find(f => f.id === id);
 save.friends = Array.isArray(save.friends) ? save.friends.filter(friendDef) : [];
@@ -2466,7 +2579,7 @@ const EGGS = [
   {id:'frog', at:[3.6, .5, 5], e:'🐸', size:1, title:'First Officer Hopkins', cap:'First Officer Hopkins, ready for take-off.', say:'Ribbit! That is pilot for "hello".',
     bg:['#b8f0c0', '#f0fff0'], items:[['✈️', 370, 90, 60], ['🐸', 240, 175, 140], ['🧢', 240, 104, 60]]},
   // ---- secret eggs: small, no sparkles, invisible until you are close ----
-  {id:'snail', hide:true, at:[2.3, .2, -14], e:'🐌', size:.45, title:'Speedy the Snail', cap:'Speedy has been racing to the finish arch since last year. Nearly there!', say:'Top speed: 0.001 km/h.',
+  {id:'snail', hide:true, at:[15.2, .2, -43.5], e:'🐌', size:.45, title:'Speedy the Snail', cap:'Speedy has been racing around the back of the shops since last year. Nearly there!', say:'Top speed: 0.001 km/h.',
     bg:['#c8f0a8', '#f4fff0'], items:[['💨', 140, 190, 50], ['🐌', 240, 180, 140], ['🏁', 365, 120, 70]]},
   {id:'owl', hide:true, at:[-100, 80, -100], e:'🦉', size:1.2, title:'Professor Hoot', cap:'Professor Hoot watches the whole map from the highest corner of the sky.', say:'WHO is flying up here?',
     bg:['#1a1a40', '#3a3a80'], items:[['🌙', 390, 60, 70], ['🦉', 240, 170, 140], ['🔭', 330, 215, 60]]},
@@ -2525,7 +2638,7 @@ function showEgg(eg, fresh) {
 function findEgg(eg) {
   if (save.eggs.includes(eg.id)) return;
   save.eggs.push(eg.id); save.coins += EGG_COINS; if (save.eggs.length === EGGS.length) save.coins += EGG_ALL;
-  store(); sfx.win(); for (const k in keys) keys[k] = false;
+  checkCollection(); store(); sfx.win(); buzz([30, 30, 60]); for (const k in keys) keys[k] = false;
   const o = eggObjs.find(o => o.eg.id === eg.id), P = o.sp.getWorldPosition(new THREE.Vector3());
   emit(sparks, {x:P.x, y:P.y, z:P.z, c:[0xffd36b, 0xffffff, 0xff7fae], n:60, spread:9, size:.5, life:1, g:2, drag:1.5});
   showEgg(eg, true);
@@ -2555,7 +2668,9 @@ const FF_DEALS = [
   {id:'quick', name:'Quick hop', secs:30, price:150, desc:'Half a minute in the sky.'},
   {id:'joy', name:'Joy ride', secs:90, price:400, desc:'A minute and a half to explore every corner.'},
   {id:'epic', name:'Epic tour', secs:240, price:900, desc:'Four whole minutes. Fly up to the clouds and find every secret.'},
+  {id:'sunset', name:'Sunset cruise', secs:600, price:1800, desc:'Ten relaxing minutes. Watch the sun and wave at the tower.'},
   {id:'marathon', name:'Marathon flight', secs:1200, price:3000, desc:'Twenty whole minutes in the sky. Explore every corner of the map and hunt down the secret eggs.'},
+  {id:'endless', name:'Endless Sky', secs:3600, price:7500, desc:'A whole hour of flying. Bring snacks.'},
 ];
 const ff = {x:0, y:0, z:0, yaw:0, pitch:0, roll:0, spd:14, left:0, ptr:null, boost:false, warnT:0};
 function startFree(id) {
@@ -2638,7 +2753,7 @@ function dropRemote(rp) { if (rp.plane) scene.remove(rp.plane); for (const fr of
 $('resetBtn').onclick = () => { $('resetCard').hidden = false; $('resetNo').focus() };
 $('resetNo').onclick = () => { $('resetCard').hidden = true };
 $('resetYes').onclick = () => {
-  const keep = {name:save.name, look:save.look, nameSet:true, mute:save.mute, voice:save.voice};
+  const keep = {name:save.name, look:save.look, nameSet:true, mute:save.mute, voice:save.voice, gfx:save.gfx, vib:save.vib, tips:save.tips, dayLast:save.dayLast, streak:save.streak};
   try { localStorage.setItem('skylark-save-v3', JSON.stringify(keep)) } catch (e) {}
   location.reload();
 };
@@ -2653,7 +2768,7 @@ addEventListener('resize', resize); resize();
 let last = performance.now(), t = 0, offsetOn = false;
 const speedEl = $('speed'), warnEl = $('warn'), wingL = new THREE.Vector3(), wingR = new THREE.Vector3();
 const PADFX = {star:['STAR POWER!', 0xffe94a, 'ring'], magnet:['Magnet on!', 0xff5ad0, 'pad'], rocket:['ROCKET!', 0xff6a3a, 'cannon'], boost:['Boost pad!', 0xff8a2a, 'pad'], turbo:['SUPER BOOST!', 0xff3a6a, 'boost'], spring:['Spring!', 0x4ad07a, 'spring'],
-  cannon:['BOOM!', 0x8a5aff, 'cannon'], fuel:['+Fuel', 0xffd36b, 'pad'], shield:['Shield!', 0x7fd8ff, 'pad']};
+  cannon:['BOOM!', 0x8a5aff, 'cannon'], fuel:['+Fuel', 0xffd36b, 'pad'], shield:['Shield!', 0x7fd8ff, 'pad'], heart:['+1 Heart!', 0xff5a7a, 'liftoff'], coin:['Coins +25%!', 0xffc040, 'buy'], tramp:['BOING!', 0x3fe0c0, 'spring']};
 function nearMiss(th, o) {
   const dx = Math.abs(o.position.x - pos.x);
   if (th.kind === 'pillar') { const gx = dx - (th.r + .9), gy = pos.y - (th.h + .35); return Math.hypot(Math.max(gx, 0), Math.max(gy, 0)) < 1.1 }
@@ -2682,6 +2797,9 @@ function frame(now) {
           if (pp === 'star') invuln = Math.max(invuln, 5);
           if (pp === 'magnet') runMag += 3;
           if (pp === 'rocket') { speed += 14; springVy += 5; shake = .5 }
+          if (pp === 'heart') { hearts++; maxHearts++; updHud() }
+          if (pp === 'coin') runCoinX += .25;
+          if (pp === 'tramp') { springVy += 11; shake = .4 }
           if (pp && PADFX[pp]) { const [txt, col, snd] = PADFX[pp]; pop(txt, '#' + col.toString(16).padStart(6, '0')); sfx[snd]();
             burst(player.position, [col, 0xffffff], 30, 7, {vz:4}) } } }
       const kk = Math.min(NT - 1, Math.floor(ru/TL)), f = clamp((ru - kk*TL)/TL, 0, 1);
@@ -2779,11 +2897,12 @@ function frame(now) {
           else if (!th.hitMe) { th.hitMe = true; if (invuln <= 0) hit() } }
         if (th.kind === 'lantern' && dd < th.r + 1) {
           lanterns++; fuel = Math.min(maxFuel, fuel + .4); gone = true;
+          if (th.gold) { award('GOLDEN LANTERN!', 20, '#fff27a'); sfx.star(2); buzz(40); fuel = maxFuel; burst(o.position, [0xfff27a, 0xffffff], 50, 10, {vz:4}) } else
           award('', 3, '#ffd36b'); sfx.coin(combo); burst(o.position, [0xffd36b, 0xffffff, 0xffb347], 26, 6);
         }
         if (th.kind === 'ring' && !th.got && dd < 1.65) {
           th.got = true; rings++; ringT = 1; fuel = Math.min(maxFuel, fuel + .6);
-          award('Ring!', 5, '#fff3c0'); sfx.ring(); burst(o.position, [0xffd36b, 0xffffff], 44, 9, {vz:4});
+          award('Ring!', 5, '#fff3c0'); sfx.ring(); buzz(15); burst(o.position, [0xffd36b, 0xffffff], 44, 9, {vz:4});
         }
       }
       if (state === 'play' && !th.passed && o.position.z > 1.2 && (th.kind === 'pillar' || th.kind === 'rock')) {
@@ -2795,8 +2914,12 @@ function frame(now) {
       if (gone) scene.remove(o);
       return !gone;
     });
+    if (bestFlag) { bestFlag.position.z += fwd;
+      if (!bestFlag.userData.passed && bestFlag.position.z > 0 && state === 'play') { bestFlag.userData.passed = true; pop('NEW BEST!', '#7fffb0', true); sfx.star(1); buzz(30) }
+      if (bestFlag.position.z > 20) { scene.remove(bestFlag); bestFlag = null } }
     if (state === 'play') { if (finishZ >= 0) { dist = W.goal; finish('', true) } else updHud() }
   }
+  if (state === 'play') updCoach(dt);
   updWalk(dt); updNet(dt); updTower(dt); updFree(dt); updFriends(dt); updEggs(dt);
   { const st = myStatus(); if (document.body.dataset.st !== st) document.body.dataset.st = st }
   if (state !== 'paused') {
@@ -2859,7 +2982,141 @@ function frame(now) {
   renderer.render(scene, camera);
 }
 
-applyTheme(world(save.world).biome); buildRunway(); buildPlane(); renderShop();
+
+// ================= DAILY, MISSIONS, SETTINGS, COLLECTION, TIPS =================
+const isTouch = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+const isPhone = isTouch && Math.min(screen.width, screen.height) < 820;
+function buzz(p) { if (save.vib !== false && navigator.vibrate) try { navigator.vibrate(p) } catch (e) {} }
+// ---------- graphics + settings ----------
+function applyGfx() {
+  const low = save.gfx === 'fast' || ((save.gfx || 'auto') === 'auto' && isPhone);
+  renderer.setPixelRatio(low ? Math.min(devicePixelRatio, 1.25) : Math.min(devicePixelRatio, 2));
+  if (renderer.shadowMap.enabled === low) { renderer.shadowMap.enabled = !low; scene.traverse(o => { if (o.material) [].concat(o.material).forEach(m => m.needsUpdate = true) }) }
+  resize();
+}
+function renderSettings() {
+  document.querySelectorAll('#setGfx button').forEach(b => { const on = b.dataset.v === (save.gfx || 'auto'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on) });
+  const tog = (id, on) => { $(id).textContent = on ? 'On' : 'Off'; $(id).classList.toggle('on', on); $(id).setAttribute('aria-pressed', on) };
+  tog('setSound', !save.mute); tog('setVoice', save.voice !== false); tog('setVib', save.vib !== false); tog('setTips', save.tips !== false);
+  $('setFull').hidden = !document.fullscreenEnabled; $('setFull').textContent = document.fullscreenElement ? '⛶ Leave full screen' : '⛶ Full screen';
+}
+$('setBtn').onclick = () => { renderSettings(); $('setCard').hidden = false; sfx.click() };
+$('setGfx').onclick = e => { const b = e.target.closest('button'); if (!b) return; save.gfx = b.dataset.v; store(); applyGfx(); renderSettings(); sfx.click() };
+$('setSound').onclick = () => { toggleMute(); renderSettings() };
+$('setVoice').onclick = () => { $('voiceBtn').click(); renderSettings() };
+$('setVib').onclick = () => { save.vib = save.vib === false; store(); renderSettings(); buzz(40) };
+$('setTips').onclick = () => { save.tips = save.tips === false; if (save.tips) save.runs = 0; store(); renderSettings() };
+$('setFull').onclick = () => { const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  Promise.resolve(p).catch(() => toast('Full screen is not allowed here')).finally(() => setTimeout(renderSettings, 250)) };
+$('setOk').onclick = () => { $('setCard').hidden = true; sfx.click() };
+// ---------- daily reward ----------
+const DAILY = [100, 150, 250, 350, 500, 750, 1500];
+function checkDaily() {
+  const d = dayNum(); if (save.dayLast === d) return;
+  const streak = save.dayLast === d - 1 ? (save.streak || 0) % 7 + 1 : 1, c = DAILY[streak - 1];
+  $('dailyTxt').textContent = streak > 1 ? `Day ${streak} in a row! Come back tomorrow for even more.` : 'Come back every day in a row for bigger rewards. Day 7 pays the most!';
+  $('dailyDays').innerHTML = DAILY.map((v, i) => `<div class="${i + 1 < streak ? 'got' : i + 1 === streak ? 'now' : ''}">Day ${i + 1}<b>${v}</b></div>`).join('');
+  $('dailyGo').textContent = `Collect ${c} coins!`; $('dailyCard').hidden = false;
+  $('dailyGo').onclick = () => { save.dayLast = d; save.streak = streak; save.coins += c; checkCollection(); store(); $('dailyCard').hidden = true;
+    sfx.init(); sfx.buy(); bumpCoins(); renderShop(); toast(`+${c} coins! See you tomorrow`) };
+}
+// ---------- daily missions ----------
+const MISSIONS = [
+  {id:'dist', stat:'dist', goals:[800, 1600, 3000], text:n => `Fly ${n.toLocaleString()} m in total`},
+  {id:'lan', stat:'lanterns', goals:[25, 50, 100], text:n => `Collect ${n} lanterns`},
+  {id:'ring', stat:'rings', goals:[5, 12, 22], text:n => `Fly through ${n} gold rings`},
+  {id:'close', stat:'close', goals:[8, 16, 30], text:n => `Get ${n} close calls`},
+  {id:'clear', stat:'clears', goals:[1, 3, 6], text:n => `Clear ${n} world${n > 1 ? 's' : ''}`},
+  {id:'combo', stat:'combo', max:true, goals:[8, 12, 18], text:n => `Reach a ${n}-hit combo in one flight`},
+  {id:'roll', stat:'rolls', goals:[5, 12, 25], text:n => `Do ${n} barrel rolls`, need:() => save.props.length},
+  {id:'boost', stat:'boosts', goals:[3, 8, 15], text:n => `Use ${n} booster bursts`, need:() => save.boosters.length},
+  {id:'fly', stat:'flights', goals:[3, 6, 10], text:n => `Take off ${n} times`},
+];
+const MISS_PAY = [250, 500, 1000];
+function missions() {
+  const d = dayNum();
+  if (!save.miss || save.miss.day !== d || !Array.isArray(save.miss.list)) {
+    const r = rngFor(d, 57), pool = MISSIONS.filter(m => !m.need || m.need()), list = [];
+    while (list.length < 3 && pool.length) list.push(pool.splice(Math.floor(r()*pool.length), 1)[0]);
+    save.miss = {day:d, list:list.map((m, i) => ({id:m.id, tier:i, have:0, done:false}))}; store();
+  }
+  return save.miss.list.map(x => ({...x, def:MISSIONS.find(m => m.id === x.id)})).filter(x => x.def && x.def.goals[x.tier]);
+}
+const missGoal = x => x.def.goals[x.tier], missPay = x => nicePrice(MISS_PAY[x.tier]*(1 + Math.min(save.unlocked, 300)*.01));
+function missionsAfterRun(st) {
+  st.flights = 1; const done = [];
+  for (const x of missions()) {
+    if (x.done) continue;
+    const raw = save.miss.list.find(y => y.id === x.id), v = Math.max(0, st[x.def.stat] || 0);
+    raw.have = x.def.max ? Math.max(raw.have, v) : raw.have + v;
+    if (raw.have >= missGoal(x)) { raw.done = true; const pay = missPay(x); save.coins += pay; done.push({text:x.def.text(missGoal(x)), reward:pay}) }
+  }
+  return done;
+}
+function missionsHtml() {
+  const L = missions(), left = 864e5 - ((Date.now() - new Date().getTimezoneOffset()*60000) % 864e5), hrs = Math.floor(left/36e5), mins = Math.floor(left/6e4) % 60;
+  let h = `<div class="item"><h3><span>🎯 Daily missions</span><span>${L.filter(x => x.done).length}/${L.length} done</span></h3><p>Progress adds up over all your flights today. New missions in ${hrs} h ${mins} min.</p>`;
+  for (const x of L) { const g = missGoal(x), v = Math.min(g, x.have);
+    h += `<div class="miss ${x.done ? 'done' : ''}"><div><span>${x.done ? '✅ ' : ''}${x.def.text(g)}</span><b>${x.done ? 'Done!' : '+' + missPay(x) + ' c'}</b></div>${x.done ? '' : bar(`${v.toLocaleString()} / ${g.toLocaleString()}`, v, g)}</div>` }
+  h += `</div>`;
+  const where = [[PLANES, 'planes', save.owned], [SKINS, 'skins', save.skins], [PROPS, 'gear', save.props], [BOOSTERS, 'gear', save.boosters], [PILOTS, 'auto', save.pilots]].find(([L]) => L.includes(DEAL));
+  if (where && !where[2].includes(DEAL.id))
+    h += `<div class="item dealCard"><h3><span>🏷️ Deal of the day</span><span>${DEAL.price} c</span></h3><p><b>${DEAL.name}</b> is 40% off today only (was ${DEAL.full}).</p>${btn('gotab', where[1], 'Go and see it')}</div>`;
+  return h;
+}
+// ---------- your best flag in each world ----------
+function placeBestFlag(W) {
+  const wb = (save.wbest || {})[save.world] || 0;
+  if (wb < 25 || wb >= W.goal) return;
+  const g = new THREE.Group(), H = ceil() + 2;
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(.12, .12, H, 6), flat(0xffffff)); pole.position.set(-8.6, H/2, 0); g.add(pole);
+  const fl = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.3, .08), new THREE.MeshBasicMaterial({color:0x5ad07a})); fl.position.set(-7.4, H - .7, 0); g.add(fl);
+  const line = new THREE.Mesh(new THREE.BoxGeometry(17, .08, .5), new THREE.MeshBasicMaterial({color:0x7fffb0, transparent:true, opacity:.75})); line.position.y = .08; g.add(line);
+  const tag = textSprite(`Your best: ${wb} m`, {border:'#7fffb0'}); tag.position.set(-6.4, H + .9, 0); g.add(tag);
+  g.position.z = -RUNEND - wb*2; scene.add(g); bestFlag = g;
+}
+// ---------- first flight tips ----------
+const COACH = isTouch ? [[0, 'Hold your finger ABOVE the plane to climb, BELOW it to dive'], [5, 'Hold left or right of the plane to steer around rocks'],
+  [10, 'Grab the glowing lanterns for coins and a little fuel'], [15, 'Fly through gold rings and skim past rocks for a combo!'], [20, 'Climbing uses fuel. When it runs out, glide down gently'], [25, null]]
+  : [[0, 'Hold W or ↑ to climb, S or ↓ to dive'], [5, 'Steer with A / D or ← → around the rocks'],
+  [10, 'Grab the glowing lanterns for coins and a little fuel'], [15, 'Fly through gold rings and skim past rocks for a combo!'], [20, 'Climbing uses fuel. When it runs out, glide down gently'], [25, null]];
+function updCoach(dt) {
+  if (save.tips === false || (save.runs || 0) > 3) { if (!$('coach').hidden) $('coach').hidden = true; return }
+  coachT += dt; let i = -1; for (let k = 0; k < COACH.length; k++) if (coachT >= COACH[k][0]) i = k;
+  if (i !== coachI) { coachI = i; const txt = COACH[i] && COACH[i][1]; $('coach').hidden = !txt; if (txt) $('coach').textContent = '💡 ' + txt }
+}
+// ---------- collection book ----------
+const COL_MS = [[25, 500], [50, 2000], [75, 6000], [100, 25000]];
+function colParts() {
+  const n = (ids, L) => new Set(ids.filter(id => L.some(x => x.id === id))).size;
+  return [['✈️ Planes', n(save.owned, PLANES), PLANES.length], ['🎨 Skins', n(save.skins, SKINS), SKINS.length], ['🌀 Propellers', n(save.props, PROPS), PROPS.length],
+    ['🚀 Boosters', n(save.boosters, BOOSTERS), BOOSTERS.length], ['🤖 Autopilots', n(save.pilots, PILOTS), PILOTS.length], ['🐾 Friends', n(save.friends, FRIENDS), FRIENDS.length],
+    ['🥚 Easter eggs', n(save.eggs, EGGS), EGGS.length]];
+}
+function colPct() { const P = colParts(); return Math.floor(P.reduce((s, p) => s + p[1], 0)/P.reduce((s, p) => s + p[2], 0)*100) }
+function checkCollection() {
+  const pct = colPct(); $('colBtn').textContent = `📖 ${pct}%`;
+  save.colMs = save.colMs || 0;
+  while (save.colMs < COL_MS.length && pct >= COL_MS[save.colMs][0]) { const [p, c] = COL_MS[save.colMs++]; save.coins += c;
+    setTimeout(() => { toast(`📖 Collection ${p}% complete! +${c} coins`); sfx.win(); bumpCoins(); if (state === 'hangar' || state === 'walk') renderShop() }, 700) }
+}
+$('colBtn').onclick = () => {
+  const P = colParts(); $('colTxt').textContent = `You have collected ${colPct()}% of everything. Fill the book to earn big bonuses!`;
+  $('colList').innerHTML = P.map(([k, a, b]) => `<span>${k}</span><b>${a} / ${b}${a === b ? ' ✓' : ''}</b>`).join('');
+  $('colMs').innerHTML = COL_MS.map(([p, c], i) => `<span class="${i < (save.colMs || 0) ? 'got' : ''}">${p}% · ${c.toLocaleString()} c</span>`).join('');
+  $('colCard').hidden = false; sfx.click();
+};
+$('colOk').onclick = () => { $('colCard').hidden = true; sfx.click() };
+// ---------- phone chat: folded into a button on small screens ----------
+function setChatMini(m) { const c = $('chat'), tg = $('chatToggle'); c.classList.toggle('mini', m); tg.setAttribute('aria-expanded', !m);
+  if (!m) { tg.dataset.n = 0; tg.textContent = '💬 ✕'; tg.classList.remove('unread'); $('chatLog').scrollTop = 1e6 } else if (!(+tg.dataset.n)) tg.textContent = '💬' }
+$('chatToggle').onclick = () => { setChatMini(!$('chat').classList.contains('mini')); sfx.click() };
+setChatMini(matchMedia('(max-width:760px), (max-height:500px)').matches);
+// ---------- fly again ----------
+$('again').onclick = () => { toHangar(); launch() };
+if (isTouch) document.querySelector('#hangar .hint').textContent = 'Tap a shop building to visit it. In the air, hold your finger where you want the plane to go. Use the buttons for speed, roll, boost and autopilot. Fly through gold rings and skim past rocks to build a combo!';
+
+applyTheme(world(save.world).biome); buildRunway(); buildPlane(); applyGfx(); checkCollection(); store(); renderShop(); checkDaily();
 requestAnimationFrame(frame);
 }
 </script>
